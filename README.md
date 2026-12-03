@@ -102,7 +102,7 @@ client = MailerMine()
 | `api_key` | `str` | — | Required MailerMine API key |
 | `base_url` | `str` | `https://mailermine.com/api/v1` | API base URL |
 | `timeout` | `float` | `30.0` | Request timeout in seconds |
-| `user_agent` | `str` | `mailermine-python/1.2.0` | User-Agent header |
+| `user_agent` | `str` | `mailermine-python/1.3.0` | User-Agent header |
 | `max_retries` | `int` | `2` | Retries for 429/502/503/504 and transport errors |
 | `max_retry_delay` | `float` | `30.0` | Longest single wait; a longer `Retry-After` raises `RateLimitError` |
 
