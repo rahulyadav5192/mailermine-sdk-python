@@ -140,7 +140,9 @@ class Imports(BaseResource):
         import_id:
             Import job UUID.
         payload:
-            Configuration fields as a mapping (``mappings``, ``options``, …).
+            Configuration fields as a mapping (``field_mappings``,
+            ``duplicate_strategy``, …). ``field_mappings`` maps each CSV
+            column header to a contact field.
         **kwargs:
             Alternative keyword fields merged into the request body.
 
@@ -160,9 +162,15 @@ class Imports(BaseResource):
 
         Examples
         --------
-        >>> client.imports.configure("imp_123", mappings={"email": "Email"})
+        >>> client.imports.configure(
+        ...     "imp_123",
+        ...     field_mappings={"Email": "email", "First name": "first_name"},
+        ... )
         """
         body = to_generated_request(_merge(payload, kwargs))
+        # Older docs used ``mappings=``; the API field is ``field_mappings``.
+        if "field_mappings" not in body and "mappings" in body:
+            body["field_mappings"] = body.pop("mappings")
         return self.execute(
             lambda: to_response(
                 self._api.configure_contact_import(
